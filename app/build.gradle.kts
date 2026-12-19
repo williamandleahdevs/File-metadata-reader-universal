@@ -14,6 +14,11 @@ android {
     namespace = "dev.filemetadata.reader"
     compileSdk = 35
 
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
     defaultConfig {
         applicationId = "dev.filemetadata.reader"
         minSdk = 26
@@ -37,6 +42,10 @@ android {
         release {
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 }
 
