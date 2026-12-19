@@ -146,7 +146,8 @@ class MainActivity : Activity() {
                 if (latestVersion.isBlank()) {
                     throw IllegalStateException("Latest release did not include a version tag")
                 }
-                val updateAvailable = latestVersion.removePrefix("v") != BuildConfig.VERSION_NAME
+                val updateAvailable =
+                    latestVersion.removePrefix("v") != BuildConfig.VERSION_NAME.removePrefix("v")
                 runOnUiThread {
                     status.text = if (updateAvailable) {
                         "Update available: $latestVersion"

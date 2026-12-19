@@ -41,6 +41,8 @@ jobs:
           ANDROID_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD }}
           ANDROID_SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_SIGNING_KEY_ALIAS }}
           ANDROID_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_SIGNING_KEY_PASSWORD }}
+          ANDROID_VERSION_NAME: ${{ github.ref_name }}
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
         run: gradle assembleRelease
       - uses: softprops/action-gh-release@v2
         with:
